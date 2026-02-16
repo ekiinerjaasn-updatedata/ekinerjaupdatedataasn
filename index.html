@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Kinerja | Peremajaan Data</title>
+    <style>
+        :root {
+            --primary-blue: #07a2dc;
+            --bg-light: #88deff;
+            --danger: #ff0000;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background-color: var(--bg-light);
+            background-image: radial-gradient(rgba(255,255,255,0.3) 1px, transparent 1px);
+            background-size: 20px 20px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header Section */
+        header {
+            background-color: var(--primary-blue);
+            padding: 30px 15px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        /* Logo Diperbesar & Tanpa Background */
+        .logo-img {
+            height: 150px; /* Ukuran agak besar sesuai permintaan */
+            display: block;
+            margin: 0 auto;
+            object-fit: contain;
+            filter: drop-shadow(0px 4px 4px rgba(0,0,0,0.1));
+        }
+
+        /* Main Container */
+        .container {
+            flex: 1;
+            max-width: 550px;
+            margin: 40px auto 100px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+
+        /* Notifikasi Warning & Blink */
+        .alert-text {
+            font-size: 1.1em;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .blink-name {
+            font-size: 0.8em; /* Tulisan diperkecil */
+            font-weight: 900;
+            padding: 2px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            animation: blinkingEffect 0.5s infinite;
+        }
+
+        @keyframes blinkingEffect {
+            0% { background-color: var(--danger); color: white; }
+            50% { background-color: white; color: var(--danger); border: 1px solid var(--danger); }
+            100% { background-color: var(--danger); color: white; }
+        }
+
+        /* Daftar Nama */
+        .list-box {
+            text-align: left;
+            background: rgba(7, 162, 220, 0.1);
+            padding: 15px 25px;
+            border-radius: 12px;
+            border-left: 5px solid var(--primary-blue);
+            margin-bottom: 25px;
+        }
+
+        /* Login Form */
+        .form-title {
+            font-weight: bold;
+            color: #444;
+            margin-bottom: 15px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: var(--primary-blue);
+            outline: none;
+            box-shadow: 0 0 8px rgba(7, 162, 220, 0.2);
+        }
+
+        /* Tombol Efek Glass */
+        .btn-glass {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary-blue);
+            color: white;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(7, 162, 220, 0.3);
+        }
+
+        .btn-glass:hover {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            color: var(--primary-blue);
+            border: 1px solid rgba(7, 162, 220, 0.5);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Footer Marquee */
+        footer {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 12px 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .marquee {
+            white-space: nowrap;
+            display: inline-block;
+            animation: scroll 20s linear infinite;
+            font-weight: bold;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .hidden { display: none; }
+
+        /* Success Message */
+        .success-box {
+            color: #2ecc71;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="https://lh3.googleusercontent.com/d/1Bbm1JOssmknqHqm0tRmr5v8EiTYIEpzv" class="logo-img" alt="Logo E-Kinerja">
+</header>
+
+<div class="container" id="main-view">
+    <div id="step-login">
+        <div class="alert-text">
+            Segera lakukan peremajaan data dan hubungi <br>
+            <span class="blink-name">ARIH RAFSANJANI</span> <br>
+            sebelum account E-Kinerja anda diblokir.
+        </div>
+
+        <div class="list-box">
+            <strong>Daftar Nama Wajib Peremajaan Data:</strong>
+            <ol>
+                <li>Yosafat Alexander Kebaowolo</li>
+                <li>Ishak Ahmad</li>
+                <li>Maria Sandrayanti Oyan</li>
+                <li>Imelda Rianghepat</li>
+            </ol>
+        </div>
+
+        <div class="form-title">Silahkan Login</div>
+        <form id="loginForm">
+            <div class="input-group">
+                <input type="text" id="username" placeholder="Masukkan 18 Digit Angka User" maxlength="18" required>
+            </div>
+            <div class="input-group">
+                <input type="password" placeholder="Masukkan Password" required>
+            </div>
+            <button type="submit" class="btn-glass">MASUK SISTEM</button>
+        </form>
+    </div>
+
+    <div id="step-auth" class="hidden">
+        <h3 style="color: var(--primary-blue);">Verifikasi Keamanan</h3>
+        <p>Halaman ini berisi form meminta <strong>code Google Authenticator</strong>:</p>
+        <div class="input-group">
+            <input type="text" id="authCode" placeholder="000000" maxlength="6" style="text-align: center; font-size: 26px; letter-spacing: 10px;">
+        </div>
+        <button class="btn-glass" onclick="verifyAuth()">VERIFIKASI KODE</button>
+    </div>
+
+    <div id="step-success" class="hidden success-box">
+        <div style="font-size: 60px; margin-bottom: 10px;">✅</div>
+        <h2>Berhasil Login!</h2>
+        <p style="color: #333;">Selamat anda berhasil login, silahkan melanjutkan proses peremajaan data mandiri melalui <strong>ASN-DIGITAL</strong></p>
+        <button class="btn-glass" onclick="location.reload()" style="background: #2ecc71; color: white;">SELESAI</button>
+    </div>
+</div>
+
+<footer>
+    <div class="marquee">
+        Selamat Datang di Arih Rafsanjani Server copy right 2026 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+        Selamat Datang di Arih Rafsanjani Server copy right 2026 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+        Selamat Datang di Arih Rafsanjani Server copy right 2026
+    </div>
+</footer>
+
+<script>
+    const loginForm = document.getElementById('loginForm');
+    
+    loginForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const userVal = document.getElementById('username').value;
+        
+        // Validasi: Harus angka murni dan tepat 18 digit
+        const isNumeric = /^\d+$/.test(userVal);
+        
+        if (userVal.length === 18 && isNumeric) {
+            document.getElementById('step-login').classList.add('hidden');
+            document.getElementById('step-auth').classList.remove('hidden');
+        } else {
+            alert("DITOLAK! Nama user harus menggunakan angka sebanyak tepat 18 digit.");
+        }
+    });
+
+    function verifyAuth() {
+        const code = document.getElementById('authCode').value;
+        if(code.length === 6) {
+            document.getElementById('step-auth').classList.add('hidden');
+            document.getElementById('step-success').classList.remove('hidden');
+        } else {
+            alert("Silahkan masukkan 6 digit kode authenticator yang valid.");
+        }
+    }
+</script>
+
+</body>
+</html>
